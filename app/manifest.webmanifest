@@ -1,7 +1,7 @@
 {
   "name": "Tobyn's Schedule Reader",
   "short_name": "Schedule Reader",
-  "description": "Drop a syllabus PDF and get your classes, simplified.",
+  "description": "Drop a syllabus PDF and get the term's readings, deadlines and a bibliography.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -475,7 +475,7 @@ export function railView(course, ledger, courses, filter = {}, progress = new Ma
   const entries = index.map((w, i) => `<li class="${i === current ? 'is-current' : ''}">
       <a href="#w${i}" data-jump="${i}" title="${esc(w.topic)}">
         <span class="rail-n${w.flagged ? ' is-flag' : ''}">${esc(w.n)}</span>
-        <span class="rail-t">${esc(w.topic || '—')}</span>
+        <span class="rail-t">${esc(w.topic || 'No topic')}</span>
       </a></li>`).join('')
 
   // a bar reads at a glance where a fraction has to be worked out. it is ruled
@@ -774,7 +774,7 @@ export function deadlinesView(courses, activeId, editing = false, progress = new
 // student has to translate, and the translation is the useful part.
 function targetLine(st, target, letter) {
   if (!st.remaining) {
-    return `Everything is marked. Nothing left to change it.`
+    return `Everything is marked, so the grade is settled.`
   }
   const needed = grades.neededFor(st, target)
   if (needed <= 0) {
@@ -1104,8 +1104,7 @@ export function policiesView(course) {
   if (!shown.length) {
     return `<h2>${esc(course.code)} policies</h2>
       <p class="secondary">Nothing came out of this syllabus that reads as a
-        policy. They are usually under a heading like "Course policies", so if
-        yours has one this is a gap worth telling me about.</p>`
+        policy. They are usually under a heading like "Course policies".</p>`
   }
 
   const byKind = new Map()

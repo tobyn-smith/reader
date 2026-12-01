@@ -12,8 +12,8 @@
 ### → [Open it in your browser](https://tobyn-smith.github.io/reader/)
 
 Drop a syllabus PDF and get the week-by-week schedule, every reading as a
-proper citation, the deadlines, and a bibliography you can print. No install,
-no account, no upload.
+proper citation, the deadlines, and a bibliography you can print. The file
+stays in your browser: nothing to install, no account, and no upload.
 
 **Want it as an app?** It installs itself, with an icon beside your other
 programmes, its own window and offline launch. In Chrome or Edge, click the
