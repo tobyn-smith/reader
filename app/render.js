@@ -774,7 +774,7 @@ export function deadlinesView(courses, activeId, editing = false, progress = new
 // student has to translate, and the translation is the useful part.
 function targetLine(st, target, letter) {
   if (!st.remaining) {
-    return `Everything is marked, so nothing you do now moves the grade.`
+    return `Everything is marked, so the grade is settled.`
   }
   const needed = grades.neededFor(st, target)
   if (needed <= 0) {
@@ -1104,8 +1104,7 @@ export function policiesView(course) {
   if (!shown.length) {
     return `<h2>${esc(course.code)} policies</h2>
       <p class="secondary">Nothing came out of this syllabus that reads as a
-        policy. They are usually under a heading like "Course policies", so if
-        yours has one this is a gap worth telling me about.</p>`
+        policy. They are usually under a heading like "Course policies".</p>`
   }
 
   const byKind = new Map()
