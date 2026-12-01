@@ -4,13 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tobyn's Schedule Reader</title>
-<!-- a ruled page: heavy rule, two hairlines, one accent. inline so the tab
-     icon costs no request, and so the browser stops asking for a favicon.ico
-     that was never there -->
+<meta name="description" content="Drop a syllabus PDF and get the term's readings, deadlines and a bibliography you can print. The file stays in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tobyn's Schedule Reader">
+<meta property="og:description" content="Drop a syllabus PDF and get the term's readings, deadlines and a bibliography you can print. The file stays in your browser.">
+<meta property="og:url" content="https://tobyn-smith.github.io/reader/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tobyn's Schedule Reader">
+<meta name="twitter:description" content="Drop a syllabus PDF and get the term's readings, deadlines and a bibliography you can print. The file stays in your browser.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230D0D0B'/><rect x='5' y='6' width='22' height='3' fill='%23EDE8DA'/><rect x='5' y='13' width='22' height='1.5' fill='%23A39D8E'/><rect x='5' y='18' width='22' height='1.5' fill='%23A39D8E'/><rect x='5' y='23' width='14' height='1.5' fill='%23D2704A'/></svg>">
-<!-- the manifest is what lets a browser install this as its own app: an icon
-     in the dock, its own window, offline from the cache the worker already
-     keeps. nothing to download and nothing to sign. -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0D0D0B" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFDF8" media="(prefers-color-scheme: light)">
@@ -20,30 +22,25 @@
 </head>
 <body>
 
-<!-- a seven column ledger has no honest phone form, so small screens get a
-     plain statement instead of a broken page -->
 <div id="smallgate" role="status">
   <p class="smallgate-mark">Tobyn's Schedule Reader</p>
-  <p>Due to the technicality of the website, I've restricted it to bigger
-  screens only. :)</p>
+  <p>The ledger is too wide for a phone, so this one stays on a bigger
+  screen. :)</p>
 </div>
 
 <header class="masthead">
   <h1>Tobyn's Schedule Reader</h1>
-  <p class="masthead-note"><strong>Note:</strong> This is built for humanities
-  classes.</p>
+  <p class="masthead-note">For reading-heavy humanities classes.</p>
 </header>
 
 <nav id="nav" class="coursebar" hidden></nav>
 
 <main>
 
-<!-- the first thing a new visitor sees. the one action that matters gets the
-     whole page, not a folded panel -->
 <section id="welcome" hidden>
   <div class="welcome-grid">
     <div>
-      <h2 class="welcome-head">Your classes, simplified.</h2>
+      <h2 class="welcome-head">The term, in one ledger.</h2>
       <p class="welcome-run"><a href="running.html">Running it yourself</a>
         <span class="secondary">if you'd rather have it on your own machine</span></p>
       <ol class="welcome-steps">
@@ -77,8 +74,6 @@
 <section id="review" hidden>
   <h2>Review <span id="review-name" class="secondary"></span></h2>
   <div id="review-table"></div>
-  <!-- the actions follow you down the page. a long review otherwise means
-       scrolling back to the bottom to commit it -->
   <div class="actions">
     <button type="button" id="confirm">Save</button>
     <button type="button" id="discard">Discard</button>
@@ -87,8 +82,6 @@
 
 <section id="views" hidden>
   <nav class="tabs">
-    <!-- the views scroll sideways on a narrow screen; the controls beside them
-         must not be dragged off with them, so they sit outside the strip -->
     <div class="tabstrip">
       <button type="button" data-view="now">This week</button>
       <button type="button" data-view="week">Week</button>
@@ -126,8 +119,6 @@
   <div id="unmatched"></div>
 </details>
 
-<!-- nothing here does anything until a course exists, so it stays hidden
-     until one does -->
 <details id="data-tools" hidden>
   <summary>Export and backup</summary>
   <p class="controls">
@@ -184,18 +175,17 @@
 <details id="private">
   <summary>Where your files go</summary>
   <p class="note">Nowhere. The PDF is read by your own browser, on your own
-    machine. There is no server behind this page, no upload endpoint, and
-    nothing for me to see: I could not read your syllabus if I wanted to.
-    Everything it keeps sits in this browser's own storage, which is also why
-    it will not follow you to another device on its own. The backup button
-    gives you a file you can carry over yourself.</p>
+    machine. There is no server, no upload, and nothing for me to see: I could
+    not read your syllabus if I wanted to. Everything it keeps sits in this
+    browser's own storage, which is also why it will not follow you to another
+    device on its own. The backup button gives you a file you can carry over
+    yourself.</p>
 </details>
 
 <details id="accuracy">
   <summary>How accurate is this</summary>
-  <p class="note">I've tested this on 31 syllabi. Below are the accuracy
-    scores as of 13 August 2026, measured the same way the page you are on
-    parses a file.</p>
+  <p class="note">I've tested this on 31 syllabi. The scores below are as of 13 August 2026,
+    measured the same way the reader parses a file.</p>
   <table>
     <thead>
       <tr><th>What</th><th class="num">Rate</th></tr>
@@ -210,13 +200,13 @@
     </tbody>
   </table>
   <p class="note">
-    This personal project is pattern matching at the root of it, so a syllabus
-    with an odd layout may throw it off. Anything it cannot read will need you
-    to add or correct manually, rather than it quietly dropping a reading or
-    inventing one. If there is no schedule, the syllabus may not have one, or
-    there is a bug. Grading is the weakest of these: a lot of courses state it
-    in a sentence, or count in points rather than percentages, and those come
-    back empty for you to fill in rather than wrong.
+    This is pattern matching at the root of it, so a syllabus with an odd
+    layout may throw it off. Anything it cannot read needs a correction from
+    you, and a reading only lands in the ledger when the parser finds it. If
+    there is no schedule, the syllabus may not have one, or there is a bug.
+    Grading is the weakest of these. A lot of courses state it in a sentence,
+    or count in points rather than percentages, and those come back empty for
+    you to fill in.
   </p>
 </details>
 
@@ -228,12 +218,7 @@
     me an email. :)<br>
     Prefer it on your own machine? <a href="running.html">Running it
     yourself</a>, or
-    <!-- the button installs in one click where the browser offers it; the
-         link explains how everywhere else, so nobody is left without an
-         answer to "how do I install this" -->
-    <a href="running.html#install" id="install-help">install it as an app</a><!--
-    --><button type="button" id="install" class="quiet" hidden>install it as an
-    app</button>.</p>
+    <a href="running.html#install" id="install-help">install it as an app</a><button type="button" id="install" class="quiet" hidden>install it as an app</button>.</p>
   <p class="colophon-sheet" id="print-meta"></p>
 </footer>
 
